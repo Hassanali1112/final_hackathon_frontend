@@ -1,4 +1,5 @@
 import React from "react";
+import { toast } from "react-toastify";
 import {
   AppBar,
   Toolbar,
@@ -10,21 +11,31 @@ import {
 import MenuIcon from "@mui/icons-material/Menu";
 import axios from "axios";
 import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 const Topbar = ({ handleDrawerToggle }) => {
   const { logout } = useAuth();
+  const navigate = useNavigate();
   const logoutHandler = async () => {
     console.log("logout clicked");
-    logout();
-    // const response = await axios.post(
-    //   "http://localhost:6392/api/v1/auth/logout",
-    //   null,
-    //   {
-    //     withCredentials: true,
-    //   }
-    // );
-
-    // console.log(response);
+    const response = await axios.get(
+      "http://localhost:6392/api/v1/auth/logout",
+      {
+        withCredentials: true,
+      }
+    );
+    console.log("logout response", response);
+    if (response.statusText.toLowerCase() === "ok") {
+      console.log("lower case");
+      logout()
+        .then((res) => {
+          toast.success("Logout successfully"); // green success
+          navigate("/login");
+        })
+        .catch((error) => {
+          toast.error("Something went wrong");
+        });
+    }
   };
 
   return (
