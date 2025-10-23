@@ -19,7 +19,7 @@ const Topbar = ({ handleDrawerToggle }) => {
   const logoutHandler = async () => {
     console.log("logout clicked");
     const response = await axios.get(
-      "http://localhost:6392/api/v1/auth/logout",
+      "https://final-hackathon-backend-nine-phi.vercel.app/api/v1/auth/logout",
       {
         withCredentials: true,
       }
@@ -36,6 +36,24 @@ const Topbar = ({ handleDrawerToggle }) => {
           toast.error("Something went wrong");
         });
     }
+    // const response = await axios.get(
+    //   "http://localhost:6392/api/v1/auth/logout",
+    //   {
+    //     withCredentials: true,
+    //   }
+    // );
+    // console.log("logout response", response);
+    // if (response.statusText.toLowerCase() === "ok") {
+    //   console.log("lower case");
+    //   logout()
+    //     .then((res) => {
+    //       toast.success("Logout successfully"); // green success
+    //       navigate("/login");
+    //     })
+    //     .catch((error) => {
+    //       toast.error("Something went wrong");
+    //     });
+    // }
   };
 
   return (

@@ -32,7 +32,8 @@ const MemberDetails = () => {
       setLoading(false);
     }
   };
-
+  // const { id } = useParams();
+  console.log("id", id);
   useEffect(() => {
     fetchMemberDetails();
   }, [id]);

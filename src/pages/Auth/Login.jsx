@@ -1,114 +1,3 @@
-// "use client";
-// import { useState, useEffect } from "react";
-// import { useNavigate } from "react-router-dom";
-// import { useUserContext } from "../../context/index";
-// import { session } from "./index";
-// // import SignupImage from "../../components/SignupImage";
-// import LoginForm from "../../components/LoginForm";
-// import ImageContainer from "../../components/ImageContainer";
-
-// const Login = () => {
-//   const [isCheckingSession, setIsCheckingSession] = useState(true);
-//   const { setActiveUserData } = useUserContext();
-//   const navigate = useNavigate();
-
-//   useEffect(() => {
-//     const checkUserSession = async () => {
-//       try {
-//         const response = await session();
-
-//         // If session check fails, stay on login page
-//         if (response?.statusText?.toLowerCase() !== "ok") {
-//           setIsCheckingSession(false);
-//           return;
-//         }
-
-//         // If user is already logged in, redirect based on role
-//         if (
-//           response?.statusText?.toLowerCase() === "ok" &&
-//           response?.data?.data !== 0
-//         ) {
-//           const userData = response.data.data;
-
-//           if (userData?.role?.toLowerCase() === "teacher") {
-//             console.log("Teacher detected, redirecting to admin...");
-//             navigate("/admin");
-//           } else {
-//             console.log("Student detected, redirecting to dashboard...");
-//             navigate("/dashboard");
-//           }
-//         }
-//       } catch (error) {
-//         console.error("Session check error:", error);
-//         // Continue to login page if session check fails
-//       } finally {
-//         setIsCheckingSession(false);
-//       }
-//     };
-
-//     checkUserSession();
-//   }, [navigate]);
-
-//   const handleLoginSuccess = (userData) => {
-//     console.log("Login successful:", userData);
-
-//     // console.log(userData)
-//     setActiveUserData(userData.data.data);
-
-//     console.log(" user data ",userData)
-
-//     if(userData?.data.statusCode === 200){
-//       navigate("/dashboard")
-//     }
-
-//     // Navigate based on user role
-//     // if (userData?.role?.toLowerCase() === "student") {
-//     //   navigate("/dashboard");
-//     // } else if (userData?.role?.toLowerCase() === "teacher") {
-//     //   navigate("/admin");
-//     // } else {
-//     //   // Default fallback
-//     //   navigate("/dashboard");
-//     // }
-//   };
-
-//   // Show loading state while checking session
-//   if (isCheckingSession) {
-//     return (
-//       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-50">
-//         <div className="flex items-center space-x-3">
-//           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-//           <span className="text-gray-600">Checking session...</span>
-//         </div>
-//       </div>
-//     );
-//   }
-
-//   return (
-//     <main className="min-h-screen">
-//       {/* 50/50 Split Layout */}
-//       <div className="flex flex-col lg:flex-row min-h-screen">
-//         {/* Image Section - 50% on large screens, 100% on mobile */}
-//         <section className="w-full lg:w-1/2 order-1 lg:order-1">
-//           <ImageContainer
-//             imageUrl="https://images.unsplash.com/photo-1529675641475-78780f1fd4b0?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-//             title="Welcome Back"
-//             description="Continue your learning journey with our comprehensive student portal."
-//             alt="Students using digital learning platform"
-//           />
-//         </section>
-
-//         {/* Form Section - 50% on large screens, 100% on mobile */}
-//         <section className="w-full lg:w-1/2 order-2 lg:order-2">
-//           <LoginForm onSuccess={handleLoginSuccess} />
-//         </section>
-//       </div>
-//     </main>
-//   );
-// };
-
-// export default Login;
-
 import { useState, useEffect } from "react";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
@@ -121,9 +10,7 @@ import { useAuth } from "../../context/AuthContext";
 const Login = () => {
   const [form, setForm] = useState({ email: "", password: "" });
   const [loader, setLoader] = useState(false);
-  // const { setActiveUserData } = useUserContext();
   const { login, user } = useAuth();
-
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -144,6 +31,13 @@ const Login = () => {
     try {
       setLoader(true);
       console.log("form", form);
+      // const response = await axios.post(
+      //   "https://final-hackathon-backend-nine-phi.vercel.app/api/v1/auth/login",
+      //   form,
+      //   {
+      //     withCredentials: true,
+      //   }
+      // );
       const response = await axios.post(
         "http://localhost:6392/api/v1/auth/login",
         form,
@@ -156,7 +50,7 @@ const Login = () => {
 
       console.log("user", response.data.data.user);
 
-      login(response.data.data.user);
+      // login(response.data.data.user);
 
       if (response.data.data.user) {
         navigate("/dashboard/members");

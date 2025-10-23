@@ -8,8 +8,7 @@ function App() {
       <AuthProvider>
         <MemberProvider>
           <AppRoutes />
-          {/* <h1>hello world</h1> */}
-          {/* <App /> */}
+          
         </MemberProvider>
       </AuthProvider>
     </div>
