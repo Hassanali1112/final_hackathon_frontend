@@ -87,7 +87,7 @@ const DashboardMembers = () => {
   };
 
   const handleView = (member) => {
-    // console.log(member)
+    console.log(member);
     navigate(`/dashboard/member/${member._id}`);
   };
 

@@ -5,7 +5,7 @@ import Layout from "../pages/Layout";
 
 import ForgotPassword from "../pages/Auth/ForgotPassword";
 import ResetPassword from "../pages/Auth/ResetPassword";
-import Dashboard from "../pages/Dashboard";
+
 import UploadReport from "../pages/UploadReport";
 import AddManualVitals from "../pages/AddManualVitals";
 import ViewReport from "../pages/ViewReport";
@@ -28,7 +28,7 @@ const AppRoutes = () => {
       <Route path="/dashboard" element={<DashboardLayout />}>
         <Route index element={<DashboardMembers />} />
         <Route path="/dashboard/members" element={<DashboardMembers />} />
-        <Route path="dashboard/member/:id" element={<MemberDetails />} />
+        <Route path="/dashboard/member/:id" element={<MemberDetails />} />
         <Route path="/dashboard/upload-report" element={<UploadReport />} />
         <Route
           path="/dashboard/add-manual-vitals"

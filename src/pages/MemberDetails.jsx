@@ -10,27 +10,38 @@ import {
   CardMedia,
 } from "@mui/material";
 import axios from "axios";
+import { useMembers } from "../context/MemberContext";
 
 const MemberDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [member, setMember] = useState(null);
   const [loading, setLoading] = useState(true);
+  const { members } = useMembers();
+  console.log("members =>", members)
+
+  
 
   const fetchMemberDetails = async () => {
-    try {
-      const res = await axios.get(
-        `http://localhost:6392/api/v1/get-member/${id}`,
-        {
-          withCredentials: true,
-        }
-      );
-      setMember(res.data.data);
-    } catch (error) {
-      console.error("Failed to fetch member details:", error);
-    } finally {
+
+    const thisMember = members.filter(member=> member._id === id);
+
+    setMember(...thisMember )
       setLoading(false);
-    }
+
+    // try {
+    //   const res = await axios.get(
+    //     `http://localhost:6392/api/v1/get-member/${id}`,
+    //     {
+    //       withCredentials: true,
+    //     }
+    //   );
+    //   setMember(res.data.data);
+    // } catch (error) {
+    //   console.error("Failed to fetch member details:", error);
+    // } finally {
+    //   setLoading(false);
+    // }
   };
   // const { id } = useParams();
   console.log("id", id);
