@@ -6,9 +6,32 @@ const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
 
+  // useEffect(() => {
+  //   const storedUser = localStorage.getItem("user");
+  //   if (storedUser) setUser(JSON.parse(storedUser));
+  // }, []);
+
+  const getUser = async () => {
+    try {
+      const response = await axios.get(
+        "http://localhost:6392/api/v1/auth/get-user",
+        {
+          withCredentials: true,
+        }
+      );
+
+      console.log("user get response", response);
+      if (response) {
+        setUser(response.data.data.user);
+        // console.log("user", response.data.data.user);
+      }
+    } catch (error) {
+      console.log("user error", error);
+    }
+  };
+
   useEffect(() => {
-    const storedUser = localStorage.getItem("user");
-    if (storedUser) setUser(JSON.parse(storedUser));
+    getUser();
   }, []);
 
   const login = (userData) => {
@@ -17,9 +40,9 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = async () => {
-     setUser(null);
-     localStorage.removeItem("user");
-     return "success"
+    setUser(null);
+    localStorage.removeItem("user");
+    return "success";
   };
 
   return (
